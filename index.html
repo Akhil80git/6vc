@@ -76,6 +76,15 @@
     display: flex;
     align-items: center;
     gap: 8px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 2px;
+    border-radius: 10px;
+    transition: background 0.15s;
+  }
+  .logo:active {
+    background: rgba(124,92,255,0.12);
   }
   .logo-badge {
     width: 30px;
@@ -100,6 +109,7 @@
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
+    text-align: left;
   }
   .logo-text small {
     display: block;
@@ -148,6 +158,36 @@
     border-radius: 999px;
     font-variant-numeric: tabular-nums;
     letter-spacing: 0.3px;
+  }
+
+  /* Sub nav (Route button etc) */
+  .subnav {
+    display: flex;
+    gap: 8px;
+    padding: 9px 14px 0;
+    flex-shrink: 0;
+  }
+  .subnav button {
+    flex: 1;
+    padding: 8px 10px;
+    border: 1.5px solid var(--ink);
+    border-radius: 10px;
+    background: var(--paper);
+    color: var(--ink);
+    font-weight: 700;
+    font-size: 12px;
+    cursor: pointer;
+    font-family: inherit;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: all 0.18s;
+  }
+  .subnav button.active {
+    background: linear-gradient(135deg, var(--ink), #3a2f1a);
+    color: var(--yellow);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.25);
   }
 
   /* Days */
@@ -307,6 +347,252 @@
   @media (max-height: 640px) {
     .stop-content { padding-bottom: 16px; }
   }
+
+  /* Stats footer */
+  .stats-footer {
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+    padding: 9px 14px;
+    border-top: 2px dashed var(--line);
+    background: var(--paper-dark);
+    flex-shrink: 0;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--ink-soft);
+  }
+  .stats-footer span {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .stats-footer b {
+    color: var(--ink);
+  }
+
+  /* ---- Home / price view ---- */
+  .home {
+    overflow-y: auto;
+    flex: 1;
+    min-height: 0;
+    padding: 12px 14px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .contact-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--paper);
+    border: 1.5px solid var(--ink);
+    border-radius: 14px;
+    padding: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+  }
+  .contact-photo {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    border: 2px solid var(--ink);
+    background: linear-gradient(135deg, var(--yellow), var(--yellow-deep));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    overflow: hidden;
+  }
+  .contact-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .contact-info {
+    flex: 1;
+    min-width: 0;
+  }
+  .contact-name {
+    font-size: 14.5px;
+    font-weight: 800;
+    font-family: 'Baloo Bhai 2', 'Poppins', sans-serif;
+  }
+  .contact-number {
+    font-size: 12.5px;
+    color: var(--ink-soft);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    margin-top: 1px;
+  }
+  .contact-call {
+    flex-shrink: 0;
+    text-decoration: none;
+    background: var(--green);
+    color: #fff;
+    font-weight: 700;
+    font-size: 11px;
+    padding: 8px 12px;
+    border-radius: 999px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    box-shadow: 0 3px 8px rgba(47,158,110,0.35);
+  }
+
+  .price-section-label {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--ink-soft);
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+
+  @keyframes cardPop {
+    from { opacity: 0; transform: translateY(10px) scale(0.97); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  @keyframes shine {
+    0% { transform: translateX(-120%) rotate(20deg); }
+    100% { transform: translateX(220%) rotate(20deg); }
+  }
+
+  .price-card {
+    --accent: var(--purple);
+    --accent-soft: #ece7ff;
+    background: linear-gradient(155deg, #fffdf6 0%, var(--paper) 55%, var(--accent-soft) 130%);
+    border-radius: 16px;
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 8px 18px -6px rgba(36,29,16,0.28), 0 0 0 1.5px var(--ink);
+    animation: cardPop 0.4s ease backwards;
+  }
+  .price-card:nth-child(1) { animation-delay: 0.02s; }
+  .price-card:nth-child(2) { animation-delay: 0.08s; }
+  .price-card:nth-child(3) { animation-delay: 0.14s; }
+
+  .price-card::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 5px;
+    background: linear-gradient(90deg, var(--accent), var(--yellow) 60%, var(--accent));
+  }
+  .price-card-body {
+    padding: 13px 13px 12px;
+    position: relative;
+  }
+  .price-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .price-route {
+    font-size: 15px;
+    font-weight: 800;
+    font-family: 'Baloo Bhai 2', 'Poppins', sans-serif;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .price-route .route-icon {
+    font-size: 16px;
+    margin-right: 6px;
+  }
+  .price-route .arrow {
+    color: var(--accent);
+    margin: 0 5px;
+    font-weight: 900;
+  }
+  .price-tag {
+    position: relative;
+    background: linear-gradient(135deg, var(--accent), #241d10);
+    color: #fff;
+    font-weight: 900;
+    font-size: 15px;
+    padding: 6px 12px 6px 14px;
+    border-radius: 10px 4px 4px 10px;
+    white-space: nowrap;
+    box-shadow: 0 3px 8px -1px rgba(0,0,0,0.35);
+    letter-spacing: 0.2px;
+    flex-shrink: 0;
+  }
+  .price-tag::after {
+    content: "";
+    position: absolute;
+    top: 50%; left: -5px;
+    width: 10px; height: 10px;
+    background: var(--paper);
+    border-radius: 50%;
+    transform: translateY(-50%);
+    box-shadow: inset 0 0 0 1.5px var(--accent);
+  }
+  .price-rows {
+    margin-top: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .price-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    padding: 8px 10px;
+    background: rgba(255,255,255,0.55);
+    border: 1px solid var(--accent-soft);
+    border-radius: 9px;
+  }
+  .price-row .cond {
+    color: var(--ink);
+    font-weight: 600;
+    flex: 1;
+    padding-right: 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .price-row .amt {
+    font-weight: 800;
+    color: var(--accent);
+    white-space: nowrap;
+    font-size: 13px;
+  }
+  .price-card-btn {
+    margin-top: 11px;
+    width: 100%;
+    text-decoration: none;
+    background: linear-gradient(135deg, var(--green), #21714f);
+    color: #fff;
+    font-weight: 800;
+    font-size: 13px;
+    padding: 10px;
+    border-radius: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    box-shadow: 0 5px 12px -2px rgba(47,158,110,0.5);
+    position: relative;
+    overflow: hidden;
+    letter-spacing: 0.2px;
+    transition: transform 0.15s ease;
+  }
+  .price-card-btn:active {
+    transform: scale(0.97);
+  }
+  .price-card-btn::after {
+    content: "";
+    position: absolute;
+    top: -50%; left: 0;
+    width: 40%; height: 200%;
+    background: rgba(255,255,255,0.35);
+    animation: shine 2.8s ease-in-out infinite;
+    animation-delay: 1s;
+  }
 </style>
 </head>
 <body>
@@ -315,10 +601,10 @@
     <div class="banner" id="bannerText"></div>
     <!-- Header -->
     <div class="header">
-      <div class="logo">
+      <button class="logo" id="logoBtn" type="button">
         <div class="logo-badge">🚖</div>
         <div class="logo-text">Ram Auto<small id="routeCardLabel">Route Card</small></div>
-      </div>
+      </button>
       <div class="header-right">
         <div class="lang-toggle" id="langToggle">
           <button data-lang="hi" class="active">हिं</button>
@@ -327,24 +613,56 @@
         <div class="clock" id="clock">12:00</div>
       </div>
     </div>
-    <!-- Days -->
-    <div class="days-wrapper">
-      <div class="days" id="daysWrapper">
-        <button class="active" data-day="daily"></button>
-        <button data-day="somvar"></button>
-        <button data-day="mangal"></button>
-        <button data-day="shani"></button>
-        <button data-day="flex">Flex</button>
+
+    <!-- Sub nav: Home / Route -->
+    <div class="subnav">
+      <button data-view="home" class="active" id="navHome">📋 <span id="navHomeLabel"></span></button>
+      <button data-view="route" id="navRoute">🗺️ <span id="navRouteLabel"></span></button>
+    </div>
+
+    <!-- ===== ROUTE / SCHEDULE VIEW ===== -->
+    <div id="routeView" style="display:none; flex-direction:column; flex:1; min-height:0;">
+      <!-- Days -->
+      <div class="days-wrapper">
+        <div class="days" id="daysWrapper">
+          <button data-day="sun"></button>
+          <button class="active" data-day="mon"></button>
+          <button data-day="tue"></button>
+          <button data-day="wed"></button>
+          <button data-day="thu"></button>
+          <button data-day="fri"></button>
+          <button data-day="sat"></button>
+        </div>
       </div>
+      <!-- Route Title -->
+      <div class="route-title-wrap">
+        <div class="route-title" id="routeTitle"></div>
+        <div class="rule"></div>
+      </div>
+      <div class="perforation"></div>
+      <!-- Timeline -->
+      <div class="timeline" id="timeline"></div>
+      <!-- Stats footer -->
+      <div class="stats-footer" id="statsFooter"></div>
     </div>
-    <!-- Route Title -->
-    <div class="route-title-wrap">
-      <div class="route-title" id="routeTitle"></div>
-      <div class="rule"></div>
+
+    <!-- ===== HOME / PRICE VIEW ===== -->
+    <div class="home" id="homeView">
+      <div class="contact-card">
+        <div class="contact-photo">
+          <!-- Replace src below with the driver/auto's real photo -->
+          <span>🛺</span>
+        </div>
+        <div class="contact-info">
+          <div class="contact-name" id="driverName"></div>
+          <div class="contact-number">+91 98765 43210</div>
+        </div>
+        <a class="contact-call" href="tel:+919876543210" id="mainCallLabel">📞 Call</a>
+      </div>
+
+      <div class="price-section-label" id="priceSectionLabel"></div>
+      <div id="priceCards"></div>
     </div>
-    <div class="perforation"></div>
-    <!-- Timeline -->
-    <div class="timeline" id="timeline"></div>
   </div>
 
 <script>
@@ -353,105 +671,136 @@
     hi: {
       banner: "✨ Special दिन (हनुमान जयंती, शिवरात्रि आदि) पर टाइम बदल सकता है",
       routeCard: "रूट कार्ड",
-      days: { daily: "Daily", somvar: "सोमवार", mangal: "मंगलवार", shani: "शनिवार", flex: "Flex" }
+      days: { sun: "रवि", mon: "सोम", tue: "मंगल", wed: "बुध", thu: "गुरु", fri: "शुक्र", sat: "शनि" },
+      distance: "दूरी",
+      time: "समय",
+      navHome: "किराया",
+      navRoute: "रूट",
+      driverName: "राम ऑटो ड्राइवर",
+      call: "कॉल करें",
+      priceSection: "किराया सूची",
+      dropOnly: "सिर्फ ड्रॉप",
+      toAndFro: "ले जाना और लाना (आना-जाना)"
     },
     en: {
       banner: "✨ Timings may change on special days (Hanuman Jayanti, Shivratri, etc.)",
       routeCard: "Route Card",
-      days: { daily: "Daily", somvar: "Monday", mangal: "Tuesday", shani: "Saturday", flex: "Flex" }
+      days: { sun: "Sun", mon: "Mon", tue: "Tue", wed: "Wed", thu: "Thu", fri: "Fri", sat: "Sat" },
+      distance: "Distance",
+      time: "Time",
+      navHome: "Fares",
+      navRoute: "Route",
+      driverName: "Ram Auto Driver",
+      call: "Call Now",
+      priceSection: "Fare List",
+      dropOnly: "Drop only",
+      toAndFro: "Pickup & drop (to and fro)"
     }
   };
 
-  // ---- Route data: each stop has hi/en name ----
-  const data = {
-    daily: {
-      title: { hi: "सेमरिया → नागोद → सेमरिया", en: "Semariya → Nagod → Semariya" },
+  // ---- Individual route legs (real data) ----
+  const routes = {
+    patpannath: {
+      title: { hi: "राउंड ⇄ पटपन्नाथ", en: "Raund ⇄ Patpannath" },
+      distanceKm: 5.5,
+      durationMin: 10,
       stops: [
-        { hi: "सेमरिया", en: "Semariya", time: "09:00 AM", type: "start" },
-        { hi: "कहमारिया", en: "Kahmariya", time: "09:18 AM" },
-        { hi: "पानस", en: "Panas", time: "09:38 AM" },
-        { hi: "छोटा मील", en: "Chhota Meel", time: "10:05 AM" },
-        { hi: "उमरिया", en: "Umariya", time: "10:32 AM" },
-        { hi: "नागोद", en: "Nagod", time: "11:45 AM", type: "end" },
-        { hi: "नागोद", en: "Nagod", time: "01:00 PM", type: "start" },
-        { hi: "उमरिया", en: "Umariya", time: "02:10 PM" },
-        { hi: "छोटा मील", en: "Chhota Meel", time: "02:35 PM" },
-        { hi: "पानस", en: "Panas", time: "03:00 PM" },
-        { hi: "कहमारिया", en: "Kahmariya", time: "03:20 PM" },
-        { hi: "सेमरिया", en: "Semariya", time: "03:40 PM", type: "end" }
+        { hi: "रौंड", en: "Raund", time: "08:00 AM", type: "start" },
+        { hi: "पटपन्नाथ", en: "Patpannath", time: "08:10 AM", type: "end" },
+        { hi: "पटपन्नाथ", en: "Patpannath", time: "09:00 AM", type: "start" },
+        { hi: "रौंड", en: "Raund", time: "09:10 AM", type: "end" }
       ]
     },
-    somvar: {
-      title: { hi: "राउंड → पटपनाथ → राउंड", en: "Raund → Patpanath → Raund" },
+    kheruan: {
+      title: { hi: "राउंड ⇄ खेरुआन सरकार", en: "Raund ⇄ Kheruan Sarkar" },
+      distanceKm: 13,
+      durationMin: 22,
       stops: [
-        { hi: "राउंड", en: "Raund", time: "08:30 AM", type: "start" },
-        { hi: "नारायणपुर", en: "Narayanpur", time: "08:55 AM" },
-        { hi: "जोर", en: "Jor", time: "09:20 AM" },
-        { hi: "बहैयाई", en: "Bahaiyai", time: "09:50 AM" },
-        { hi: "पटपनाथ", en: "Patpanath", time: "10:30 AM", type: "end" },
-        { hi: "पटपनाथ", en: "Patpanath", time: "02:00 PM", type: "start" },
-        { hi: "बहैयाई", en: "Bahaiyai", time: "02:40 PM" },
-        { hi: "जोर", en: "Jor", time: "03:10 PM" },
-        { hi: "नारायणपुर", en: "Narayanpur", time: "03:35 PM" },
-        { hi: "राउंड", en: "Raund", time: "04:00 PM", type: "end" }
+        { hi: "रौंड", en: "Raund", time: "07:00 AM", type: "start" },
+        { hi: "खमहरिया", en: "Khamhariya", time: "07:06 AM" },
+        { hi: "धौरहारा", en: "Dhaurhara", time: "07:13 AM" },
+        { hi: "खेरुआन सरकार", en: "Kheruan Sarkar", time: "07:22 AM", type: "end" },
+        { hi: "खेरुआन सरकार", en: "Kheruan Sarkar", time: "09:20 AM", type: "start" },
+        { hi: "धौरहारा", en: "Dhaurhara", time: "09:29 AM" },
+        { hi: "खमहरिया", en: "Khamhariya", time: "09:36 AM" },
+        { hi: "रौंड", en: "Raund", time: "09:42 AM", type: "end" }
       ]
     },
-    mangal: {
-      title: { hi: "राउंड → खैरुआ → राउंड", en: "Raund → Khairua → Raund" },
+    nagod: {
+      title: { hi: "राउंड ⇄ नागोद", en: "Raund ⇄ Nagod" },
+      distanceKm: 16,
+      durationMin: 26,
       stops: [
-        { hi: "राउंड", en: "Raund", time: "08:30 AM", type: "start" },
-        { hi: "खमरिया खुर्द", en: "Khamariya Khurd", time: "09:00 AM" },
-        { hi: "पानस", en: "Panas", time: "09:30 AM" },
-        { hi: "खैरुआ", en: "Khairua", time: "10:15 AM", type: "end" },
-        { hi: "खैरुआ", en: "Khairua", time: "02:00 PM", type: "start" },
-        { hi: "पानस", en: "Panas", time: "02:45 PM" },
-        { hi: "खमरिया खुर्द", en: "Khamariya Khurd", time: "03:15 PM" },
-        { hi: "राउंड", en: "Raund", time: "03:45 PM", type: "end" }
-      ]
-    },
-    shani: {
-      title: { hi: "राउंड → खैरुआ → राउंड", en: "Raund → Khairua → Raund" },
-      stops: [
-        { hi: "राउंड", en: "Raund", time: "08:30 AM", type: "start" },
-        { hi: "खमरिया खुर्द", en: "Khamariya Khurd", time: "09:00 AM" },
-        { hi: "पानस", en: "Panas", time: "09:30 AM" },
-        { hi: "खैरुआ", en: "Khairua", time: "10:15 AM", type: "end" },
-        { hi: "खैरुआ", en: "Khairua", time: "02:00 PM", type: "start" },
-        { hi: "पानस", en: "Panas", time: "02:45 PM" },
-        { hi: "खमरिया खुर्द", en: "Khamariya Khurd", time: "03:15 PM" },
-        { hi: "राउंड", en: "Raund", time: "03:45 PM", type: "end" }
-      ]
-    },
-    flex: {
-      title: {
-        hi: "सेमरिया → नागोद → सिंहपुर → नारायणपुर → राउंड → नागोद → सेमरिया",
-        en: "Semariya → Nagod → Singhpur → Narayanpur → Raund → Nagod → Semariya"
-      },
-      stops: [
-        { hi: "सेमरिया", en: "Semariya", time: "09:00 AM", type: "start" },
-        { hi: "कहमारिया", en: "Kahmariya", time: "09:18 AM" },
-        { hi: "पानस", en: "Panas", time: "09:38 AM" },
-        { hi: "छोटा मील", en: "Chhota Meel", time: "10:05 AM" },
-        { hi: "उमरिया", en: "Umariya", time: "10:32 AM" },
-        { hi: "नागोद", en: "Nagod", time: "11:45 AM", type: "end" },
-        { hi: "नागोद", en: "Nagod", time: "12:00 PM", type: "start" },
-        { hi: "सिंहपुर", en: "Singhpur", time: "12:20 PM" },
-        { hi: "नारायणपुर", en: "Narayanpur", time: "12:45 PM" },
-        { hi: "राउंड", en: "Raund", time: "01:10 PM", type: "end" },
-        { hi: "राउंड", en: "Raund", time: "01:20 PM", type: "start" },
-        { hi: "नागोद", en: "Nagod", time: "01:50 PM", type: "end" },
-        { hi: "नागोद", en: "Nagod", time: "02:00 PM", type: "start" },
-        { hi: "उमरिया", en: "Umariya", time: "03:10 PM" },
-        { hi: "छोटा मील", en: "Chhota Meel", time: "03:35 PM" },
-        { hi: "पानस", en: "Panas", time: "04:00 PM" },
-        { hi: "कहमारिया", en: "Kahmariya", time: "04:20 PM" },
-        { hi: "सेमरिया", en: "Semariya", time: "04:40 PM", type: "end" }
+        { hi: "रौंड", en: "Raund", time: "10:00 AM", type: "start" },
+        { hi: "खमहरिया", en: "Khamhariya", time: "10:06 AM" },
+        { hi: "धौरहारा", en: "Dhaurhara", time: "10:13 AM" },
+        { hi: "चौथा मिल", en: "Chautha Mill", time: "10:17 AM" },
+        { hi: "नागोद", en: "Nagod", time: "10:26 AM", type: "end" },
+        { hi: "नागोद", en: "Nagod", time: "11:00 PM", type: "start" },
+        { hi: "चौथा मिल", en: "Chautha Mill", time: "11:09 PM" },
+        { hi: "धौरहारा", en: "Dhaurhara", time: "11:13 PM" },
+        { hi: "खमहरिया", en: "Khamhariya", time: "11:20 PM" },
+        { hi: "रौंड", en: "Raund", time: "11:26 PM", type: "end" }
       ]
     }
   };
 
-  let currentDay = "daily";
+  // ---- Which routes run on which day ----
+  const dayRoutes = {
+    sun: ["nagod"],
+    mon: ["patpannath", "nagod"],
+    tue: ["kheruan", "nagod"],
+    wed: ["nagod"],
+    thu: ["nagod"],
+    fri: ["nagod"],
+    sat: ["kheruan", "nagod"]
+  };
+
+  // ---- Fare list for the Home/price view ----
+  // Update "phone" per card if different drivers/routes use different numbers.
+  const fares = [
+    {
+      key: "nagod",
+      icon: "🏞️",
+      accent: "var(--purple)",
+      accentSoft: "#ece7ff",
+      from: { hi: "रौंड", en: "Raund" },
+      to: { hi: "नागोद", en: "Nagod" },
+      phone: "+919876543210",
+      rows: [
+        { condKey: "dropOnly", amount: "₹300" },
+        { condKey: "toAndFro", amount: "₹450" }
+      ]
+    },
+    {
+      key: "kheruan",
+      icon: "🛕",
+      accent: "var(--pink)",
+      accentSoft: "#fde3ea",
+      from: { hi: "रौंड", en: "Raund" },
+      to: { hi: "खेरुआन", en: "Kheruan" },
+      phone: "+919876543210",
+      rows: [
+        { condKey: "toAndFro", amount: "₹350" }
+      ]
+    },
+    {
+      key: "patpannath",
+      icon: "⛩️",
+      accent: "var(--green)",
+      accentSoft: "#dcf3e8",
+      from: { hi: "रौंड", en: "Raund" },
+      to: { hi: "पटपन्नाथ", en: "Patpannath" },
+      phone: "+919876543210",
+      rows: [
+        { condKey: "toAndFro", amount: "₹150" }
+      ]
+    }
+  ];
+
+  let currentDay = "mon";
   let currentLang = "hi";
+  let currentView = "home";
 
   function updateClock() {
     const now = new Date();
@@ -468,6 +817,11 @@
     const t = ui[currentLang];
     document.getElementById("bannerText").textContent = t.banner;
     document.getElementById("routeCardLabel").textContent = t.routeCard;
+    document.getElementById("navHomeLabel").textContent = t.navHome;
+    document.getElementById("navRouteLabel").textContent = t.navRoute;
+    document.getElementById("driverName").textContent = t.driverName;
+    document.getElementById("mainCallLabel").textContent = "📞 " + t.call;
+    document.getElementById("priceSectionLabel").textContent = t.priceSection;
 
     document.querySelectorAll("#daysWrapper button").forEach(btn => {
       const key = btn.dataset.day;
@@ -475,12 +829,18 @@
     });
   }
 
-  function render() {
-    const route = data[currentDay];
+  function renderRoute() {
+    const routeKeys = dayRoutes[currentDay];
+    const legs = routeKeys.map(k => routes[k]);
 
-    document.getElementById("routeTitle").textContent = route.title[currentLang];
+    // Combined title from all legs for the day
+    const titleText = legs.map(l => l.title[currentLang]).join("   |   ");
+    document.getElementById("routeTitle").textContent = titleText;
 
-    const html = route.stops.map((stop, index) => {
+    // Combined stops across all legs
+    const allStops = legs.flatMap(l => l.stops);
+
+    const html = allStops.map((stop, index) => {
       const isStart = stop.type === "start";
       const isEnd = stop.type === "end";
       const classes = ["stop"];
@@ -491,7 +851,7 @@
       const endLabel = currentLang === "hi" ? "अंत" : "END";
       return `
         <div class="${classes.join(" ")}">
-          ${index < route.stops.length - 1 ? '<div class="line"></div>' : ''}
+          ${index < allStops.length - 1 ? '<div class="line"></div>' : ''}
           <div class="dot"></div>
           <div class="stop-content">
             <div class="stop-name">${name}</div>
@@ -506,14 +866,67 @@
     }).join("");
 
     document.getElementById("timeline").innerHTML = html;
+
+    // Stats footer: sum distance & time across legs for the day
+    const totalKm = legs.reduce((sum, l) => sum + l.distanceKm, 0);
+    const totalMin = legs.reduce((sum, l) => sum + l.durationMin, 0);
+    const t = ui[currentLang];
+    document.getElementById("statsFooter").innerHTML = `
+      <span>🚖 ${t.distance}: <b>${totalKm} km</b></span>
+      <span>⏱️ ${t.time}: <b>${totalMin} min</b></span>
+    `;
   }
+
+  function renderFares() {
+    const t = ui[currentLang];
+    const html = fares.map(fare => {
+      const rowIcon = { dropOnly: "⬇️", toAndFro: "🔁" };
+      const rowsHtml = fare.rows.map(r => `
+        <div class="price-row">
+          <span class="cond">${rowIcon[r.condKey] || ""} ${t[r.condKey]}</span>
+          <span class="amt">${r.amount}</span>
+        </div>
+      `).join("");
+      const topAmount = fare.rows[fare.rows.length - 1].amount;
+      return `
+        <div class="price-card" style="--accent:${fare.accent}; --accent-soft:${fare.accentSoft};">
+          <div class="price-card-body">
+            <div class="price-card-top">
+              <div class="price-route"><span class="route-icon">${fare.icon}</span>${fare.from[currentLang]}<span class="arrow">→</span>${fare.to[currentLang]}</div>
+              <div class="price-tag">${topAmount}</div>
+            </div>
+            <div class="price-rows">${rowsHtml}</div>
+            <a class="price-card-btn" href="tel:${fare.phone}">📞 ${t.call}</a>
+          </div>
+        </div>
+      `;
+    }).join("");
+    document.getElementById("priceCards").innerHTML = html;
+  }
+
+  function render() {
+    renderRoute();
+    renderFares();
+  }
+
+  function setView(view) {
+    currentView = view;
+    document.getElementById("routeView").style.display = view === "route" ? "flex" : "none";
+    document.getElementById("homeView").style.display = view === "home" ? "flex" : "none";
+    document.getElementById("navHome").classList.toggle("active", view === "home");
+    document.getElementById("navRoute").classList.toggle("active", view === "route");
+  }
+
+  document.getElementById("logoBtn").addEventListener("click", () => setView("home"));
+  document.getElementById("navHome").addEventListener("click", () => setView("home"));
+  document.getElementById("navRoute").addEventListener("click", () => setView("route"));
 
   document.querySelectorAll("#daysWrapper button").forEach(btn => {
     btn.addEventListener("click", () => {
       document.querySelectorAll("#daysWrapper button").forEach(b => b.classList.remove("active"));
       btn.classList.add("active");
       currentDay = btn.dataset.day;
-      render();
+      renderRoute();
     });
   });
 
@@ -530,6 +943,7 @@
 
   renderStaticText();
   render();
+  setView("home");
 </script>
 </body>
 </html>
