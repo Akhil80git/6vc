@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Ram Auto</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhai+2:wght@600;700;800&family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@1,700;1,900&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #fbf1de;
+    --paper-dark: #f0e2c4;
+    --ink: #241d10;
+    --ink-soft: #7a6c4f;
+    --yellow: #ffb703;
+    --yellow-deep: #e08e00;
+    --green: #2f9e6e;
+    --green-soft: #e2f3ea;
+    --red: #d94a43;
+    --red-soft: #fbe6e4;
+    --pink: #e85d75;
+    --purple: #7c5cff;
+    --line: #d8c79c;
+  }
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+  html, body { height: 100%; }
+  body {
+    font-family: 'Poppins', system-ui, sans-serif;
+    color: var(--ink);
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    padding: 6px;
+    background: linear-gradient(160deg, #1a1530 0%, #241b2e 100%);
+  }
+
+  .app {
+    width: 100%;
+    max-width: 400px;
+    background: linear-gradient(180deg, var(--paper) 0%, var(--paper-dark) 100%);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 20px 40px -12px rgba(0,0,0,0.5);
+    display: flex;
+    flex-direction: column;
+    max-height: 100vh;
+  }
+
+  /* Header */
+  .banner {
+    background: linear-gradient(100deg, #7c5cff, #e85d75 60%, #ffb703);
+    color: #fff;
+    font-size: 10px;
+    letter-spacing: 0.2px;
+    padding: 6px 12px;
+    text-align: center;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 14px 9px;
+    flex-shrink: 0;
+    border-bottom: 2px dashed var(--line);
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .logo-badge {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--yellow), var(--yellow-deep));
+    border: 2px solid var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    flex-shrink: 0;
+    box-shadow: 0 3px 8px rgba(224,142,0,0.4);
+  }
+  .logo-text {
+    font-size: 17px;
+    font-weight: 900;
+    letter-spacing: 0.3px;
+    font-family: 'Playfair Display', 'Baloo Bhai 2', serif;
+    font-style: italic;
+    background: linear-gradient(90deg, #7c5cff, #e85d75 55%, #e08e00);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .logo-text small {
+    display: block;
+    font-family: 'Dancing Script', cursive;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    color: var(--ink-soft);
+    margin-top: -2px;
+    font-style: normal;
+  }
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .lang-toggle {
+    display: flex;
+    background: var(--ink);
+    border-radius: 999px;
+    padding: 2px;
+    gap: 2px;
+  }
+  .lang-toggle button {
+    border: none;
+    background: transparent;
+    color: #cbbf9e;
+    font-weight: 700;
+    font-size: 9.5px;
+    padding: 4px 8px;
+    border-radius: 999px;
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+    transition: all 0.2s;
+  }
+  .lang-toggle button.active {
+    background: var(--yellow);
+    color: var(--ink);
+  }
+  .clock {
+    background: var(--ink);
+    color: var(--yellow);
+    font-weight: 700;
+    font-size: 10px;
+    padding: 4px 9px;
+    border-radius: 999px;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.3px;
+  }
+
+  /* Days */
+  .days-wrapper {
+    padding: 9px 14px 0;
+    overflow-x: auto;
+    white-space: nowrap;
+    scrollbar-width: none;
+    flex-shrink: 0;
+  }
+  .days-wrapper::-webkit-scrollbar { display: none; }
+  .days {
+    display: inline-flex;
+    gap: 6px;
+  }
+  .days button {
+    padding: 5px 11px;
+    border: 1.5px solid var(--ink);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--ink);
+    font-weight: 700;
+    font-size: 10.5px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.18s;
+    font-family: inherit;
+  }
+  .days button.active {
+    background: linear-gradient(135deg, var(--ink), #3a2f1a);
+    color: var(--yellow);
+    border-color: var(--ink);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.25);
+  }
+
+  /* Route Title */
+  .route-title-wrap {
+    padding: 9px 14px 4px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .route-title-wrap .rule {
+    flex: 1;
+    height: 1px;
+    background: repeating-linear-gradient(90deg, var(--line) 0 4px, transparent 4px 8px);
+  }
+  .route-title {
+    font-size: 10px;
+    color: var(--ink-soft);
+    font-weight: 700;
+    letter-spacing: 0.2px;
+    text-transform: uppercase;
+    white-space: normal;
+  }
+
+  /* Ticket perforation divider */
+  .perforation {
+    position: relative;
+    height: 10px;
+    flex-shrink: 0;
+    background:
+      radial-gradient(circle 5px at 0 5px, transparent 5px, var(--paper-dark) 5.5px),
+      radial-gradient(circle 5px at 100% 5px, transparent 5px, var(--paper-dark) 5.5px);
+    margin: 2px 0;
+  }
+  .perforation::before {
+    content: "";
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    top: 4px;
+    height: 1px;
+    border-top: 1.5px dashed var(--line);
+  }
+
+  /* Timeline */
+  .timeline {
+    padding: 8px 16px 18px;
+    overflow-y: auto;
+    flex: 1;
+    min-height: 0;
+  }
+  .stop {
+    display: flex;
+    gap: 12px;
+    position: relative;
+  }
+  .stop:not(:last-child) .line {
+    position: absolute;
+    left: 9px;
+    top: 22px;
+    bottom: -20px;
+    width: 2px;
+    background: repeating-linear-gradient(180deg, var(--line) 0 3px, transparent 3px 6px);
+  }
+  .dot {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--paper);
+    border: 3px solid var(--yellow-deep);
+    flex-shrink: 0;
+    margin-top: 1px;
+    z-index: 2;
+    box-shadow: 0 0 0 3px var(--paper), 0 2px 6px rgba(224,142,0,0.3);
+  }
+  .stop.start .dot {
+    background: var(--green);
+    border-color: var(--green);
+    box-shadow: 0 0 0 3px var(--paper), 0 0 0 6px rgba(47,158,110,0.18);
+  }
+  .stop.end .dot {
+    background: var(--red);
+    border-color: var(--red);
+    box-shadow: 0 0 0 3px var(--paper), 0 0 0 6px rgba(217,74,67,0.18);
+  }
+  .stop-content {
+    flex: 1;
+    padding-bottom: 26px;
+  }
+  .stop-name {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 2px;
+    font-family: 'Baloo Bhai 2', 'Poppins', sans-serif;
+  }
+  .stop-time {
+    font-size: 11px;
+    color: var(--ink-soft);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .badge {
+    font-size: 8.5px;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 4px;
+    letter-spacing: 0.5px;
+    transform: rotate(-3deg);
+    border: 1px solid currentColor;
+  }
+  .badge.start {
+    background: var(--green-soft);
+    color: var(--green);
+  }
+  .badge.end {
+    background: var(--red-soft);
+    color: var(--red);
+  }
+
+  @media (max-height: 640px) {
+    .stop-content { padding-bottom: 16px; }
+  }
+</style>
+</head>
+<body>
+  <div class="app">
+    <!-- Banner -->
+    <div class="banner" id="bannerText"></div>
+    <!-- Header -->
+    <div class="header">
+      <div class="logo">
+        <div class="logo-badge">🚖</div>
+        <div class="logo-text">Ram Auto<small id="routeCardLabel">Route Card</small></div>
+      </div>
+      <div class="header-right">
+        <div class="lang-toggle" id="langToggle">
+          <button data-lang="hi" class="active">हिं</button>
+          <button data-lang="en">EN</button>
+        </div>
+        <div class="clock" id="clock">12:00</div>
+      </div>
+    </div>
+    <!-- Days -->
+    <div class="days-wrapper">
+      <div class="days" id="daysWrapper">
+        <button class="active" data-day="daily"></button>
+        <button data-day="somvar"></button>
+        <button data-day="mangal"></button>
+        <button data-day="shani"></button>
+        <button data-day="flex">Flex</button>
+      </div>
+    </div>
+    <!-- Route Title -->
+    <div class="route-title-wrap">
+      <div class="route-title" id="routeTitle"></div>
+      <div class="rule"></div>
+    </div>
+    <div class="perforation"></div>
+    <!-- Timeline -->
+    <div class="timeline" id="timeline"></div>
+  </div>
+
+<script>
+  // ---- UI text dictionary ----
+  const ui = {
+    hi: {
+      banner: "✨ Special दिन (हनुमान जयंती, शिवरात्रि आदि) पर टाइम बदल सकता है",
+      routeCard: "रूट कार्ड",
+      days: { daily: "Daily", somvar: "सोमवार", mangal: "मंगलवार", shani: "शनिवार", flex: "Flex" }
+    },
+    en: {
+      banner: "✨ Timings may change on special days (Hanuman Jayanti, Shivratri, etc.)",
+      routeCard: "Route Card",
+      days: { daily: "Daily", somvar: "Monday", mangal: "Tuesday", shani: "Saturday", flex: "Flex" }
+    }
+  };
+
+  // ---- Route data: each stop has hi/en name ----
+  const data = {
+    daily: {
+      title: { hi: "सेमरिया → नागोद → सेमरिया", en: "Semariya → Nagod → Semariya" },
+      stops: [
+        { hi: "सेमरिया", en: "Semariya", time: "09:00 AM", type: "start" },
+        { hi: "कहमारिया", en: "Kahmariya", time: "09:18 AM" },
+        { hi: "पानस", en: "Panas", time: "09:38 AM" },
+        { hi: "छोटा मील", en: "Chhota Meel", time: "10:05 AM" },
+        { hi: "उमरिया", en: "Umariya", time: "10:32 AM" },
+        { hi: "नागोद", en: "Nagod", time: "11:45 AM", type: "end" },
+        { hi: "नागोद", en: "Nagod", time: "01:00 PM", type: "start" },
+        { hi: "उमरिया", en: "Umariya", time: "02:10 PM" },
+        { hi: "छोटा मील", en: "Chhota Meel", time: "02:35 PM" },
+        { hi: "पानस", en: "Panas", time: "03:00 PM" },
+        { hi: "कहमारिया", en: "Kahmariya", time: "03:20 PM" },
+        { hi: "सेमरिया", en: "Semariya", time: "03:40 PM", type: "end" }
+      ]
+    },
+    somvar: {
+      title: { hi: "राउंड → पटपनाथ → राउंड", en: "Raund → Patpanath → Raund" },
+      stops: [
+        { hi: "राउंड", en: "Raund", time: "08:30 AM", type: "start" },
+        { hi: "नारायणपुर", en: "Narayanpur", time: "08:55 AM" },
+        { hi: "जोर", en: "Jor", time: "09:20 AM" },
+        { hi: "बहैयाई", en: "Bahaiyai", time: "09:50 AM" },
+        { hi: "पटपनाथ", en: "Patpanath", time: "10:30 AM", type: "end" },
+        { hi: "पटपनाथ", en: "Patpanath", time: "02:00 PM", type: "start" },
+        { hi: "बहैयाई", en: "Bahaiyai", time: "02:40 PM" },
+        { hi: "जोर", en: "Jor", time: "03:10 PM" },
+        { hi: "नारायणपुर", en: "Narayanpur", time: "03:35 PM" },
+        { hi: "राउंड", en: "Raund", time: "04:00 PM", type: "end" }
+      ]
+    },
+    mangal: {
+      title: { hi: "राउंड → खैरुआ → राउंड", en: "Raund → Khairua → Raund" },
+      stops: [
+        { hi: "राउंड", en: "Raund", time: "08:30 AM", type: "start" },
+        { hi: "खमरिया खुर्द", en: "Khamariya Khurd", time: "09:00 AM" },
+        { hi: "पानस", en: "Panas", time: "09:30 AM" },
+        { hi: "खैरुआ", en: "Khairua", time: "10:15 AM", type: "end" },
+        { hi: "खैरुआ", en: "Khairua", time: "02:00 PM", type: "start" },
+        { hi: "पानस", en: "Panas", time: "02:45 PM" },
+        { hi: "खमरिया खुर्द", en: "Khamariya Khurd", time: "03:15 PM" },
+        { hi: "राउंड", en: "Raund", time: "03:45 PM", type: "end" }
+      ]
+    },
+    shani: {
+      title: { hi: "राउंड → खैरुआ → राउंड", en: "Raund → Khairua → Raund" },
+      stops: [
+        { hi: "राउंड", en: "Raund", time: "08:30 AM", type: "start" },
+        { hi: "खमरिया खुर्द", en: "Khamariya Khurd", time: "09:00 AM" },
+        { hi: "पानस", en: "Panas", time: "09:30 AM" },
+        { hi: "खैरुआ", en: "Khairua", time: "10:15 AM", type: "end" },
+        { hi: "खैरुआ", en: "Khairua", time: "02:00 PM", type: "start" },
+        { hi: "पानस", en: "Panas", time: "02:45 PM" },
+        { hi: "खमरिया खुर्द", en: "Khamariya Khurd", time: "03:15 PM" },
+        { hi: "राउंड", en: "Raund", time: "03:45 PM", type: "end" }
+      ]
+    },
+    flex: {
+      title: {
+        hi: "सेमरिया → नागोद → सिंहपुर → नारायणपुर → राउंड → नागोद → सेमरिया",
+        en: "Semariya → Nagod → Singhpur → Narayanpur → Raund → Nagod → Semariya"
+      },
+      stops: [
+        { hi: "सेमरिया", en: "Semariya", time: "09:00 AM", type: "start" },
+        { hi: "कहमारिया", en: "Kahmariya", time: "09:18 AM" },
+        { hi: "पानस", en: "Panas", time: "09:38 AM" },
+        { hi: "छोटा मील", en: "Chhota Meel", time: "10:05 AM" },
+        { hi: "उमरिया", en: "Umariya", time: "10:32 AM" },
+        { hi: "नागोद", en: "Nagod", time: "11:45 AM", type: "end" },
+        { hi: "नागोद", en: "Nagod", time: "12:00 PM", type: "start" },
+        { hi: "सिंहपुर", en: "Singhpur", time: "12:20 PM" },
+        { hi: "नारायणपुर", en: "Narayanpur", time: "12:45 PM" },
+        { hi: "राउंड", en: "Raund", time: "01:10 PM", type: "end" },
+        { hi: "राउंड", en: "Raund", time: "01:20 PM", type: "start" },
+        { hi: "नागोद", en: "Nagod", time: "01:50 PM", type: "end" },
+        { hi: "नागोद", en: "Nagod", time: "02:00 PM", type: "start" },
+        { hi: "उमरिया", en: "Umariya", time: "03:10 PM" },
+        { hi: "छोटा मील", en: "Chhota Meel", time: "03:35 PM" },
+        { hi: "पानस", en: "Panas", time: "04:00 PM" },
+        { hi: "कहमारिया", en: "Kahmariya", time: "04:20 PM" },
+        { hi: "सेमरिया", en: "Semariya", time: "04:40 PM", type: "end" }
+      ]
+    }
+  };
+
+  let currentDay = "daily";
+  let currentLang = "hi";
+
+  function updateClock() {
+    const now = new Date();
+    document.getElementById("clock").textContent = now.toLocaleTimeString("en-IN", {
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: true
+    });
+  }
+  updateClock();
+  setInterval(updateClock, 1000);
+
+  function renderStaticText() {
+    const t = ui[currentLang];
+    document.getElementById("bannerText").textContent = t.banner;
+    document.getElementById("routeCardLabel").textContent = t.routeCard;
+
+    document.querySelectorAll("#daysWrapper button").forEach(btn => {
+      const key = btn.dataset.day;
+      if (t.days[key]) btn.textContent = t.days[key];
+    });
+  }
+
+  function render() {
+    const route = data[currentDay];
+
+    document.getElementById("routeTitle").textContent = route.title[currentLang];
+
+    const html = route.stops.map((stop, index) => {
+      const isStart = stop.type === "start";
+      const isEnd = stop.type === "end";
+      const classes = ["stop"];
+      if (isStart) classes.push("start");
+      if (isEnd) classes.push("end");
+      const name = stop[currentLang];
+      const startLabel = currentLang === "hi" ? "शुरू" : "START";
+      const endLabel = currentLang === "hi" ? "अंत" : "END";
+      return `
+        <div class="${classes.join(" ")}">
+          ${index < route.stops.length - 1 ? '<div class="line"></div>' : ''}
+          <div class="dot"></div>
+          <div class="stop-content">
+            <div class="stop-name">${name}</div>
+            <div class="stop-time">
+              ${stop.time}
+              ${isStart ? `<span class="badge start">${startLabel}</span>` : ''}
+              ${isEnd ? `<span class="badge end">${endLabel}</span>` : ''}
+            </div>
+          </div>
+        </div>
+      `;
+    }).join("");
+
+    document.getElementById("timeline").innerHTML = html;
+  }
+
+  document.querySelectorAll("#daysWrapper button").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#daysWrapper button").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      currentDay = btn.dataset.day;
+      render();
+    });
+  });
+
+  document.querySelectorAll("#langToggle button").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#langToggle button").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      currentLang = btn.dataset.lang;
+      document.documentElement.lang = currentLang;
+      renderStaticText();
+      render();
+    });
+  });
+
+  renderStaticText();
+  render();
+</script>
+</body>
+</html>
